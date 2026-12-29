@@ -111,6 +111,11 @@ EOF'
 `;
         }
     }
+    onIdleCheckChanged: {
+        if (!idleCheck) {
+            idle = false;
+        }
+    }
     ProcessMonitor {
         id: process
         onStdoutChanged: {
@@ -136,6 +141,6 @@ EOF'
     Timer {
         id: idleTimer
         interval: root.idleTimer * 1000
-        onTriggered: root.idle = true
+        onTriggered: root.idle = root.idleCheck
     }
 }
